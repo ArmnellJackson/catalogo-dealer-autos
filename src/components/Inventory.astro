@@ -1,0 +1,60 @@
+---
+/* Sección de inventario: consulta la tabla 'inventario' de Supabase con sus imágenes
+   y renderiza filtros dinámicos + grilla vertical de tarjetas con botón de WhatsApp contextual. */
+import { supabase } from '@/lib/supabase';
+import InventoryGrid from '@/components/InventoryGrid';
+
+/* Tipado para los registros de inventario con sus imágenes asociadas */
+interface InventarioImagen {
+  url: string;
+  orden: number;
+}
+
+interface Vehiculo {
+  id: string;
+  marca: string;
+  modelo: string;
+  anio: number;
+  precio: number;
+  color_exterior: string | null;
+  transmision: string | null;
+  combustible: string | null;
+  millaje: number;
+  carroceria: string | null;
+  down_payment: number | null;
+  inventario_imagenes: InventarioImagen[];
+}
+
+/* Consulta a Supabase: trae vehículos disponibles con sus imágenes ordenadas.
+   Si el cliente no está disponible (variables de entorno ausentes), devuelve un array vacío. */
+let cars: Vehiculo[] = [];
+
+if (supabase) {
+  const { data: vehiculos, error } = await supabase
+    .from('inventario')
+    .select(`
+      id, marca, modelo, anio, precio, color_exterior, transmision,
+      combustible, millaje, carroceria, down_payment,
+      inventario_imagenes ( url, orden )
+    `)
+    .eq('status', 'disponible')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Error al consultar inventario:', error.message);
+  }
+
+  cars = (vehiculos as Vehiculo[]) ?? [];
+}
+
+/* Extrae marcas y años únicos del inventario para los filtros dinámicos */
+const marcas = [...new Set(cars.map(c => c.marca.trim()))].sort();
+const anios = [...new Set(cars.map(c => c.anio))].sort((a, b) => b - a);
+---
+
+<section id="inventory" class="pt-20 sm:pt-20 lg:pt-20 pb-12 sm:pb-16 lg:pb-24 bg-muted/30">
+  <div class="container mx-auto px-4 md:px-6">
+    <!-- Filtros + grilla vertical: componente React con estado compartido para filtrado dinámico -->
+    <InventoryGrid client:load cars={cars} marcas={marcas} anios={anios} />
+  </div>
+</section>

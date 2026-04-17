@@ -1,0 +1,61 @@
+/* Filtros de búsqueda del inventario: selectores dinámicos de marca y año
+   que emiten cambios al componente padre para filtrar la grilla. */
+import { Calendar, Car } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+interface SearchFiltersProps {
+  marcas: string[];
+  anios: number[];
+  onMarcaChange: (marca: string | null) => void;
+  onAnioChange: (anio: number | null) => void;
+}
+
+export default function SearchFilters({ marcas, anios, onMarcaChange, onAnioChange }: SearchFiltersProps) {
+  return (
+    <div className="bg-background rounded-2xl shadow-[0_32px_64px_-12px_rgba(0,0,0,0.14)] border border-border/50 p-1.5 max-w-3xl mx-auto">
+      <div className="grid grid-cols-2 gap-2 sm:gap-4 place-items-center">
+        {/* Selector de marca */}
+        <Select onValueChange={(val) => onMarcaChange(val === 'all' ? null : val)}>
+          <SelectTrigger className="h-10 bg-muted/30 border-none rounded-xl focus:ring-primary/20">
+            <div className="flex items-center gap-2">
+              <Car size={16} className="text-primary" />
+              <SelectValue placeholder="All Brands" />
+            </div>
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Brands</SelectItem>
+            {marcas.map((marca) => (
+              <SelectItem key={marca} value={marca.toLowerCase()}>
+                {marca}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        {/* Selector de año */}
+        <Select onValueChange={(val) => onAnioChange(val === 'all' ? null : Number(val))}>
+          <SelectTrigger className="h-10 bg-muted/30 border-none rounded-xl focus:ring-primary/20">
+            <div className="flex items-center gap-2">
+              <Calendar size={16} className="text-primary" />
+              <SelectValue placeholder="All Years" />
+            </div>
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Years</SelectItem>
+            {anios.map((anio) => (
+              <SelectItem key={anio} value={String(anio)}>
+                {anio}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    </div>
+  );
+}

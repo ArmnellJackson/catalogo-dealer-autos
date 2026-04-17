@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -r \"rental\\\\|rent\\\\|alquil\" /c/Users/armne/OneDrive/Escritorio/proyectos/AutosBasDealerMiami/landing-autos-bas/src --include=*.astro --include=*.tsx --include=*.ts)",
+      "Bash(pnpm build:*)",
+      "mcp__supabase__list_tables",
+      "mcp__supabase__execute_sql",
+      "mcp__supabase__get_project_url",
+      "mcp__supabase__get_publishable_keys",
+      "Bash(npx astro:*)",
+      "mcp__supabase__apply_migration",
+      "Bash(pnpm add:*)",
+      "mcp__supabase__get_logs",
+      "Bash(cd:*)",
+      "Bash(xargs grep:*)",
+      "Bash(node -e \"const m = require\\(''motion''\\); console.log\\(''PanInfo'' in m\\)\")",
+      "Bash(node -e \"import\\(''motion''\\).then\\(m => console.log\\(Object.keys\\(m\\).filter\\(k => k.includes\\(''Pan''\\)\\)\\)\\)\")",
+      "Bash(grep -r PanInfo node_modules/motion/ --include=*.d.mts -l)",
+      "Bash(find /c/Users/armne/OneDrive/Escritorio/proyectos/AutosBasDealerMiami/landing-autos-bas/src/pages -type f -name *.astro)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm run:*)",
+      "Bash(grep -r \"inventario_imagenes\\\\|InventoryCarousel\\\\|Carousel\\\\|modal\" /c/Users/armne/OneDrive/Escritorio/proyectos/AutosBasDealerMiami/landing-autos-bas/src --include=*.astro --include=*.tsx -l)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "supabase"
+  ]
+}
